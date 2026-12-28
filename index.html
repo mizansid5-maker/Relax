@@ -1,0 +1,338 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Ilma ka aaram ghar</title>
+<meta name="claude:search" content="A gentle Hinglish period comfort page for Ilma. Pick a mood, follow a breathing circle, tick comfort steps, note period dates and read when to see a doctor. Soft lilac and rose design.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* Layout: one calm column, phone first */
+:root{--bg:#f3eff8;--card:#fff;--fg:#372345;--soft:#6e5b7c;--accent:#a8326a;--on:#fff;--tint:#f8dfea;--leaf:#dcefe6;--line:#ddd2e8}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1d1426;--card:#2a1e36;--fg:#f4ebf8;--soft:#c0adcc;--accent:#f08ab8;--on:#2a1020;--tint:#46243a;--leaf:#1f3a32;--line:#46345a;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#1d1426;--card:#2a1e36;--fg:#f4ebf8;--soft:#c0adcc;--accent:#f08ab8;--on:#2a1020;--tint:#46243a;--leaf:#1f3a32;--line:#46345a;color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font:16px/1.65 Inter,system-ui,sans-serif}
+main{max-width:34rem;margin:auto;padding-block:28px 48px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:grid;gap:18px}
+h1,h2{font-family:"Cormorant Garamond",Georgia,serif;line-height:1.2;margin:0 0 8px;text-wrap:balance}
+h1{font-size:2.3rem;color:var(--accent)} h2{font-size:1.35rem}
+header{text-align:center} p{margin:0 0 10px}
+section{background:var(--card);border-radius:22px;padding:20px;min-width:0}
+.note{background:var(--tint)} .leaf{background:var(--leaf)}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+button{font:700 .95rem Inter,system-ui,sans-serif;border:2px solid var(--accent);background:transparent;color:var(--fg);border-radius:99px;padding:9px 16px;cursor:pointer}
+button[aria-pressed="true"],button.main{background:var(--accent);color:var(--on)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.reply{margin-top:12px;font-weight:600}
+#circle{width:130px;height:130px;border-radius:50%;background:var(--tint);border:3px solid var(--accent);margin:16px auto;display:grid;place-items:center;font-weight:700;transform:scale(.8);transition:transform 4s ease-in-out}
+.center{text-align:center}
+label.tick{display:flex;gap:10px;padding:8px 0;border-bottom:1px solid var(--line);align-items:flex-start}
+input[type=checkbox]{width:20px;height:20px;margin-top:3px;accent-color:var(--accent);flex:none}
+.field{display:grid;gap:4px;margin-bottom:10px;font-weight:700}
+input[type=date],input[type=number]{font:inherit;color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:8px 12px;max-width:100%}
+ul{margin:0;padding-left:20px}
+@media (prefers-reduced-motion:reduce){#circle{transition:none;transform:none}}
+.toons{display:flex;justify-content:center;align-items:flex-end;gap:18px;margin-bottom:8px}
+.toons svg{width:96px;height:112px;animation:bob 2.6s ease-in-out infinite}
+.toons svg+svg{animation-delay:-1.3s}
+.eye{animation:blink 4s infinite;transform-box:fill-box;transform-origin:center}
+.wave{animation:wave 1.4s ease-in-out infinite;transform-box:fill-box;transform-origin:bottom left}
+@keyframes bob{50%{transform:translateY(-10px) rotate(3deg)}}
+@keyframes blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+@keyframes wave{50%{transform:rotate(22deg)}}
+#gift{font-size:4.5rem;border:0;padding:0;line-height:1.2;animation:wiggle 1.8s ease-in-out infinite}
+@keyframes wiggle{0%,70%,100%{transform:rotate(0)}76%{transform:rotate(-12deg)}84%{transform:rotate(12deg)}92%{transform:rotate(-6deg)}}
+#letter{text-align:left;margin-top:14px;animation:pop .7s ease-out}
+@keyframes pop{from{opacity:0;transform:scale(.85)}}
+.box{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.box button{font-size:2rem;border-radius:18px;padding:10px 0}
+.fall{position:fixed;top:-48px;font-size:1.8rem;pointer-events:none;z-index:20;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.toons svg,.eye,.wave,#gift,#letter{animation:none}.fall{display:none}}
+@media (max-width:380px){h1{font-size:1.9rem}section{padding:16px}}
+html{scroll-behavior:smooth}
+body{overflow-x:hidden}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:11;display:flex;gap:8px;overflow-x:auto;padding:8px 0;background:var(--bg);min-width:0}
+nav a{flex:none;text-decoration:none;color:var(--fg);background:var(--card);border:1px solid var(--line);border-radius:99px;padding:6px 14px;font-weight:700}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:12}
+main{grid-template-columns:minmax(0,1fr)}
+section{scroll-margin-top:64px;box-shadow:0 8px 24px rgb(80 30 90/.08);animation:rise .6s ease-out;transition:transform .25s}
+@keyframes rise{from{transform:translateY(24px)}}
+button{transition:transform .15s}button:active{transform:scale(.92)}
+#sky{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:-1}
+#sky span{position:absolute;bottom:-40px;opacity:.35;animation:up linear infinite}
+@keyframes up{to{transform:translateY(-115vh) rotate(30deg)}}
+.big{font-size:3.4rem;line-height:1.3}
+input[type=range]{width:100%;accent-color:var(--accent)}
+.cups{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:10px}
+.cups button{font-size:1.5rem;padding:6px 0;opacity:.75;border-radius:16px}
+.cups button[aria-pressed="true"]{opacity:1;background:var(--leaf)}
+.pops{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:10px}
+.pops button{font-size:2rem;aspect-ratio:1;padding:0;min-width:0;animation:bob 2.4s ease-in-out infinite}
+.pops button:nth-child(even){animation-delay:-1.2s}
+@media (min-width:820px){
+ main{max-width:62rem;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
+ header,nav,.wide{grid-column:1/-1}
+}
+@media (hover:hover){section:hover{transform:translateY(-3px)}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}section,.pops button{animation:none}#sky{display:none}}
+
+/* classy layer: ivory-rose, plum and antique gold */
+:root{--bg:#f8f3f4;--card:#fffdfd;--fg:#2f1c2b;--soft:#735e6e;--accent:#7d2450;--on:#fff;--tint:#f4e3e7;--leaf:#e9ede6;--line:#e3d3cf;--gold:#b08d4f}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#181016;--card:#231821;--fg:#f5ebef;--soft:#bfaab7;--accent:#e59ab8;--on:#26101c;--tint:#382231;--leaf:#202a24;--line:#46323f;--gold:#d3b377}}
+:root[data-theme="dark"]{--bg:#181016;--card:#231821;--fg:#f5ebef;--soft:#bfaab7;--accent:#e59ab8;--on:#26101c;--tint:#382231;--leaf:#202a24;--line:#46323f;--gold:#d3b377}
+h1{font-size:2.7rem;font-weight:700} h2{font-size:1.65rem}
+h2::after{content:"";display:block;width:44px;height:1px;background:var(--gold);margin:8px 0 6px}
+.center h2::after{margin-inline:auto}
+section{border:1px solid var(--line);border-radius:14px;box-shadow:0 10px 30px rgb(70 20 50/.06)}
+button,nav a{border-width:1px;font-weight:600;border-color:var(--gold)}
+#sky span{opacity:.18}
+#welcome{position:fixed;inset:0;z-index:40;background:var(--bg);display:grid;place-content:center;justify-items:center;gap:14px;text-align:center;padding:24px}
+#welcome h2{font-size:2.4rem;margin:0}#welcome h2::after{margin-inline:auto}#welcome[hidden]{display:none}
+#mute{position:fixed;right:calc(14px + env(safe-area-inset-right,0px));bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:30;background:var(--card);width:48px;height:48px;padding:0;font-size:1.3rem}
+main{padding-bottom:90px}
+@media (max-width:380px){h1{font-size:2.2rem}}
+</style>
+<div id="sky" aria-hidden="true"></div>
+<div id="welcome" role="dialog" aria-label="Swagat">
+<h2>Ilma, aapke liye</h2>
+<p>Halke sangeet ke saath andar aaiye.</p>
+<button class="main" id="open">Kholiye</button>
+</div>
+<button id="mute" aria-label="Sangeet band ya chalu" aria-pressed="false" hidden>🔊</button>
+<main>
+<header>
+<div class="toons" aria-hidden="true">
+<svg viewBox="0 0 100 116"><path class="wave" d="M80 62q18-6 14-24" fill="none" stroke="#7a4326" stroke-width="7" stroke-linecap="round"/><rect x="16" y="8" width="68" height="98" rx="14" fill="#8a4b2a"/><path d="M50 14v44M22 36h56M22 58h56" stroke="#6b3519" stroke-width="3"/><rect x="12" y="70" width="76" height="40" rx="10" fill="#e8649b"/><g class="eye" fill="#fff"><circle cx="36" cy="42" r="7"/><circle cx="64" cy="42" r="7"/></g><g fill="#2a1020"><circle cx="37" cy="43" r="3.5"/><circle cx="63" cy="43" r="3.5"/></g><path d="M40 55q10 10 20 0" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/><path d="M50 100c-22-13-9-26 0-15 9-11 22 2 0 15z" fill="#fff"/></svg>
+<svg viewBox="0 0 100 116"><rect x="38" y="4" width="24" height="18" rx="6" fill="#8f2c5a"/><rect x="14" y="18" width="72" height="94" rx="32" fill="#f27aa9"/><g class="eye" fill="#2a1020"><circle cx="36" cy="58" r="5"/><circle cx="64" cy="58" r="5"/></g><g fill="#ffc2d9"><circle cx="28" cy="72" r="7"/><circle cx="72" cy="72" r="7"/></g><path d="M40 72q10 11 20 0" fill="none" stroke="#2a1020" stroke-width="4" stroke-linecap="round"/></svg>
+</div>
+<h1>Ilma, yeh jagah sirf aapke liye hai</h1>
+<p>Aaj kuch prove nahi karna. Bas aaram kijiye. 💗</p>
+</header>
+<nav aria-label="Jaldi jaane ke liye"><a href="#surprise">Surprise</a><a href="#mood">Mood</a><a href="#dard">Dard</a><a href="#saans">Saans</a><a href="#game">Game</a><a href="#tareekh">Taareekh</a></nav>
+
+<section class="note center wide" id="surprise">
+<h2>Aapke liye ek surprise</h2>
+<p id="hint">Gift box ko tap kijiye</p>
+<button id="gift" aria-label="Surprise kholo" aria-expanded="false">🎁</button>
+<div id="letter" hidden>
+<p>Ilma, bas dil se ek hi dua hai ki Allah aapko har takleef se mehfooz rakhe, aapka dard jald se jald door kare aur aapke chehre ki muskurahat hamesha salamat rakhe. ❤️</p>
+<p>Aap meri zindagi ka woh khoobsurat ehsaas hain jise lafzon mein bayaan karna mushkil hai. Aapki fikr karna, aapka khayal rakhna aur aapko khush dekhna mere dil ko sukoon deta hai. Kabhi aapse baat na ho toh din bhi adhoora sa lagta hai.</p>
+<p>Allah aapko lambi umar, achhi sehat, bepanah khushiyan aur izzat ata farmaye. Hamesha apni hifazat mein rakhe. Aapki har pareshani door ho aur aap hamesha hansti-muskurati rahein. Apna bahut khayal rakhiye, kyunki aap mere liye behad anmol hain. ❤️🥹</p>
+</div>
+</section>
+
+<section class="center">
+<h2>Chocolate ka dabba</h2>
+<p>Har chocolate mein ek meethi baat chhupi hai.</p>
+<div class="box" id="box"></div>
+<div class="reply" id="sweet" aria-live="polite"></div>
+</section>
+
+<section id="mood">
+<h2>Abhi kaisa lag raha hai?</h2>
+<div class="row" id="moods">
+<button aria-pressed="false" data-m="Heating pad ya garam paani ki bottle kapde mein lapet kar pet ya kamar par 15–20 minute rakhiye. Ghutne mod kar karwat lena bhi aaram de sakta hai.">Dard hai</button>
+<button aria-pressed="false" data-m="Chidchidapan aana theek hai. Thodi der akele rahiye, pasand ka gaana lagaiye, aur neeche wali saans karke dekhiye.">Chidchid ho rahi hai</button>
+<button aria-pressed="false" data-m="Rona aaye toh ro lijiye. Jo mann mein hai woh likh dijiye ya mujhe bata dijiye. Aap akeli nahi hain.">Rona aa raha hai</button>
+<button aria-pressed="false" data-m="Kaam baad mein ho jayega. Paani paas rakhiye, kuch halka khaiye aur thodi neend le lijiye.">Thakaan hai</button>
+<button aria-pressed="false" data-m="Yeh sunkar bahut accha laga. Apna khayal aise hi rakhiye.">Thoda behtar</button>
+</div>
+<div class="reply" id="moodReply" aria-live="polite"></div>
+</section>
+
+<section class="center" id="saans">
+<h2>Mere saath saans lijiye</h2>
+<p>4 second andar, 6 second bahar. Aaram se, zor mat lagaiye.</p>
+<div id="circle" aria-live="polite">Tayyar?</div>
+<button class="main" id="breathe">Shuru kijiye</button>
+</section>
+
+<section id="dard" class="center">
+<h2>Dard kitna hai?</h2>
+<div class="big" id="face" aria-hidden="true">🙂</div>
+<label class="field" for="pain">0 se 10 tak batayiye <input type="range" id="pain" min="0" max="10" value="0"></label>
+<div class="reply" id="painMsg" aria-live="polite">Slider khiskaiye.</div>
+</section>
+
+<section class="center">
+<h2>Paani ke glass</h2>
+<p>Jab ek glass piyein, ek tap kijiye.</p>
+<div class="cups" id="cups"></div>
+<div class="reply" id="water" aria-live="polite"></div>
+</section>
+
+<section class="center" id="game">
+<h2>Pareshani ke gubbare phodiye</h2>
+<div class="pops" id="pops"></div>
+<div class="reply" id="popMsg" aria-live="polite">Har gubbare ko tap kijiye.</div>
+<button id="again">Phir se</button>
+</section>
+
+<section class="leaf">
+<h2>Aaj ke chhote aaram</h2>
+<label class="tick"><input type="checkbox" id="c1">Garam paani ya adrak wali chai (halki)</label>
+<label class="tick"><input type="checkbox" id="c2">Garam sikaai</label>
+<label class="tick"><input type="checkbox" id="c3">Kuch khaaya: khajoor, chana, palak, dal ya phal</label>
+<label class="tick"><input type="checkbox" id="c4">Halki si walk ya stretching, agar mann ho</label>
+<label class="tick"><input type="checkbox" id="c5">Pad ya cup time par badla</label>
+<label class="tick"><input type="checkbox" id="c6">Thoda so liya</label>
+<p style="margin-top:12px">Dard ki dawai leni ho toh pehle doctor ya pharmacist se pooch lijiye, khaaskar agar koi bimari ya doosri dawai chal rahi ho.</p>
+</section>
+
+<section id="tareekh">
+<h2>Aapki taareekhein</h2>
+<div class="field"><label for="last">Pichhla period kab shuru hua?</label><input type="date" id="last"></div>
+<div class="field"><label for="len">Cycle kitne din ka hota hai?</label><input type="number" id="len" min="15" max="60" value="28"></div>
+<div class="reply" id="next" aria-live="polite">Taareekh daaliye, agle period ka andaaza yahan dikhega.</div>
+<p style="color:var(--soft);font-size:.85rem">Yeh sirf andaaza hai, pregnancy rokne ke liye istemal mat kijiye. Taareekh isi phone ke browser mein save hoti hai.</p>
+</section>
+
+<section>
+<h2>Jab meri zaroorat ho</h2>
+<p>Bolne ka mann na ho, toh message copy karke bhej dijiye.</p>
+<div class="row">
+<button data-c="Mujhe aapse baat karni hai.">Baat karni hai</button>
+<button data-c="Dard ho raha hai, thoda khayal rakhiye na.">Dard hai</button>
+<button data-c="Abhi thodi der akele rehna hai, naraz nahi hoon.">Thodi space chahiye</button>
+</div>
+<div class="reply" id="copied" aria-live="polite"></div>
+</section>
+
+<section>
+<h2>Doctor ko kab dikhana hai</h2>
+<ul>
+<li>Dard itna ho ki roz ke kaam na ho paayein, ya dawai se bhi aaram na mile</li>
+<li>Har 1–2 ghante mein pad bhar jaaye, ya bade clots aayein</li>
+<li>Bleeding 7 din se zyada chale</li>
+<li>Bukhar, behoshi, tez chakkar ya achanak bahut tez dard ho (turant jaiye, 112)</li>
+<li>Udaasi bahut bhaari lage ya khud ko nuksaan pahunchane ka khayal aaye: kisi apne ko bataiye aur Tele-MANAS 14416 par call kijiye</li>
+</ul>
+</section>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const get=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
+const set=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
+
+document.querySelectorAll('#moods button').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('#moods button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+  $('moodReply').textContent=b.dataset.m;
+});
+
+let timer=null;
+const circle=$('circle');
+function phase(inhale){
+  circle.textContent=inhale?'Saans andar':'Saans bahar';
+  circle.style.transitionDuration=inhale?'4s':'6s';
+  circle.style.transform=inhale?'scale(1.1)':'scale(.8)';
+  timer=setTimeout(()=>phase(!inhale),inhale?4000:6000);
+}
+$('breathe').onclick=()=>{
+  if(timer){clearTimeout(timer);timer=null;circle.textContent='Shabaash';circle.style.transform='scale(.8)';$('breathe').textContent='Shuru kijiye';}
+  else{$('breathe').textContent='Rokiye';phase(true);}
+};
+
+const today=new Date().toDateString();
+document.querySelectorAll('input[type=checkbox]').forEach(c=>{
+  c.checked=get(c.id)===today;
+  c.onchange=()=>set(c.id,c.checked?today:'');
+});
+
+function predict(){
+  const d=$('last').value, n=+$('len').value;
+  set('last',d);set('len',$('len').value);
+  if(!d){$('next').textContent='Taareekh daaliye, agle period ka andaaza yahan dikhega.';return}
+  if(!(n>=15&&n<=60)){$('next').textContent='Cycle 15 se 60 din ke beech likhiye.';return}
+  const [y,m,day]=d.split('-').map(Number);
+  const x=new Date(y,m-1,day+n), now=new Date();now.setHours(0,0,0,0);
+  const when=x.toLocaleDateString('en-IN',{day:'numeric',month:'long',year:'numeric'});
+  $('next').textContent=x<now?'Andaaze ki taareekh '+when+' thi. Naya period aaya ho toh taareekh badliye. Zyada late ho toh doctor se baat kijiye.':'Agla period lagbhag '+when+' ke aas-paas.';
+}
+$('last').value=get('last')||'';
+$('len').value=get('len')||28;
+$('last').onchange=$('len').oninput=predict;
+predict();
+
+document.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{
+  const t=b.dataset.c, show=m=>$('copied').textContent=m;
+  const fail=()=>show('Yeh message likh kar bhej dijiye: '+t);
+  try{navigator.clipboard.writeText(t).then(()=>show('Copy ho gaya. Ab WhatsApp mein paste kijiye.'),fail)}catch(e){fail()}
+});
+
+function rain(){
+  const e=['🍫','❤️','🌸','✨','🧸','🍓'];
+  for(let i=0;i<40;i++){
+    const d=document.createElement('span');d.className='fall';d.setAttribute('aria-hidden','true');
+    d.textContent=e[i%e.length];d.style.left=Math.random()*90+'vw';
+    d.style.animationDuration=2.5+Math.random()*2+'s';d.style.animationDelay=Math.random()+'s';
+    d.onanimationend=()=>d.remove();document.body.appendChild(d);
+  }
+}
+$('gift').onclick=()=>{
+  $('letter').hidden=false;$('gift').textContent='💝';$('gift').setAttribute('aria-expanded','true');
+  $('hint').textContent='Sirf aapke liye';rain();
+};
+const lines=['Aapki muskurahat bahut pyaari hai 😊','Aap bahut strong hain, aur aaj aaram bhi zaroori hai 💪','Aap mere liye behad anmol hain ❤️','Ek virtual hug aapke liye 🤗','Yeh dard guzar jayega, apna khayal rakhiye 🌷','Coupon: aapki pasand ki asli chocolate, mujhse 🍫'];
+lines.forEach((t,i)=>{
+  const b=document.createElement('button');b.textContent='🍫';b.setAttribute('aria-label','Chocolate '+(i+1));
+  b.onclick=()=>{b.textContent='💖';$('sweet').textContent=t;if(i===5)rain()};
+  $('box').appendChild(b);
+});
+
+['🌸','❤️','✨','🍫','🦋','💗','🌷','⭐','🍓','💜'].forEach((e,i)=>{
+  const x=document.createElement('span');x.textContent=e;x.style.left=i*10+2+'%';
+  x.style.animationDuration=14+(i%4)*4+'s';x.style.animationDelay=-i*2.3+'s';$('sky').appendChild(x);
+});
+$('pain').oninput=()=>{
+  const v=+$('pain').value;
+  $('face').textContent=v==0?'😊':v<4?'🙂':v<7?'😣':'😭';
+  $('painMsg').textContent=v==0?'Alhamdulillah, koi dard nahi.':v<4?'Halka dard: paani, aaram aur sikaai.':v<7?'Sikaai kijiye, let jaiye aur kisi apne ko bataiye.':'Itna dard akele mat sahiye. Ghar mein kisi ko bataiye aur doctor se baat kijiye.';
+};
+const drank=get('waterDay')===today?+get('water')||0:0;
+function cups(n){
+  [...$('cups').children].forEach((b,i)=>b.setAttribute('aria-pressed',i<n));
+  $('water').textContent=n?n+' glass ho gaye. Shabaash! 💧':'';
+  set('water',n);set('waterDay',today);
+}
+for(let i=0;i<8;i++){
+  const b=document.createElement('button');b.textContent='🥛';b.setAttribute('aria-label','Glass '+(i+1));
+  b.onclick=()=>cups(b.getAttribute('aria-pressed')==='true'?i:i+1);$('cups').appendChild(b);
+}
+cups(drank);
+function balloons(){
+  $('pops').textContent='';let left=8;$('popMsg').textContent='Har gubbare ko tap kijiye.';
+  ['Dard','Gussa','Thakaan','Udaasi','Tension','Chidchid','Bechaini','Fikr'].forEach(n=>{
+    const b=document.createElement('button');b.textContent='🎈';b.setAttribute('aria-label',n);
+    b.onclick=()=>{b.textContent='✨';b.disabled=true;left--;$('popMsg').textContent=left?n+' phoot gaya! '+left+' baaki.':'Sab phoot gaye! Ab thoda muskura dijiye 😊';if(!left)rain()};
+    $('pops').appendChild(b);
+  });
+}
+$('again').onclick=balloons;balloons();
+
+/* music: song.src wins if set, otherwise a soft original tune made in the browser */
+const SONG='song.mp3';
+let ac=null,master=null,audio=null,playing=false,step=0,loop=null;
+function note(f,t,len,v){
+  const o=ac.createOscillator(),g=ac.createGain();o.type='sine';o.frequency.value=f;
+  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.04);g.gain.exponentialRampToValueAtTime(.001,t+len);
+  o.connect(g);g.connect(master);o.start(t);o.stop(t+len);
+}
+function bar(){
+  const chords=[[261.6,329.6,392,493.9],[220,261.6,329.6,392],[174.6,220,261.6,329.6],[196,246.9,293.7,392]];
+  const c=chords[step++%4],t=ac.currentTime+.05;
+  note(c[0]/2,t,3.8,.12);
+  [0,1,2,3,2,1].forEach((n,i)=>note(c[n]*2,t+i*.6,1.8,.07));
+}
+function music(on){
+  playing=on;$('mute').textContent=on?'🔊':'🔇';$('mute').setAttribute('aria-pressed',!on);
+  try{
+    if(SONG){audio=audio||Object.assign(new Audio(SONG),{loop:true});on?audio.play().catch(()=>music(false)):audio.pause();return}
+    if(!ac){const C=window.AudioContext||window.webkitAudioContext;ac=new C();master=ac.createGain();master.connect(ac.destination)}
+    clearInterval(loop);
+    if(on){ac.resume();bar();loop=setInterval(bar,3600)}else ac.suspend();
+  }catch(e){$('mute').hidden=true}
+}
+const main=document.querySelector('main');main.inert=true;
+$('open').onclick=()=>{$('welcome').hidden=true;main.inert=false;$('mute').hidden=false;music(true)};
+$('mute').onclick=()=>music(!playing);
+document.addEventListener('visibilitychange',()=>{if(playing&&document.hidden){music(false);playing=true}else if(playing)music(true)});
+</script>
+
+</body></html>
